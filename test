@@ -1,0 +1,18 @@
+aws cloudformation deploy `
+  --profile serverless-test `
+  --region ap-south-1 `
+  --stack-name github-oidc-fx-rate-service `
+  --template-file infra/github-oidc-deploy-role.yml `
+  --capabilities CAPABILITY_NAMED_IAM `
+  --parameter-overrides `
+      GitHubOwner=lifewithwendy `
+      RepositoryName=krish-enterprise-architecture-lab `
+      GitHubOwnerId=159918456 `
+      RepositoryId=1497303380
+
+aws cloudformation describe-stacks `
+  --region ap-south-1 `
+  --stack-name github-oidc-fx-rate-service `
+  --query "Stacks[0].Outputs" `
+  --output table `
+  --profile serverless-test
